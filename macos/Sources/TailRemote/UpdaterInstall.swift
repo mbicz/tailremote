@@ -8,6 +8,12 @@ extension AppUpdater {
     func fetchManifest(
         completion: @escaping @MainActor (Result<UpdateManifest, Error>) -> Void
     ) {
+        DispatchQueue.main.async {
+            completion(.failure(NSError(domain: "TailRemoteUpdater", code: 1, userInfo: [
+                NSLocalizedDescriptionKey: "Updates are disabled in this build."
+            ])))
+        }
+        return
         let config = makeSessionConfiguration()
         let endpoint = manifestEndpoint
         DispatchQueue.global(qos: .utility).async {

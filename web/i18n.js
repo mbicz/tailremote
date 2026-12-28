@@ -13,7 +13,7 @@ export const SUPPORTED_LOCALES = [
 ];
 
 const SUPPORTED_SET = new Set(SUPPORTED_LOCALES);
-const DEFAULT_CDN_BASE = 'https://dl.tailremote.com/i18n';
+const DEFAULT_CDN_BASE = '';
 const DEFAULT_FETCH_TIMEOUT_MS = 4000;
 const STORAGE_PREFIX = 'tailremote.i18n.';
 
@@ -252,6 +252,7 @@ function fetchPack(lang) {
   if (typeof fetch !== 'function') return Promise.resolve(null);
   const existing = inFlight.get(lang);
   if (existing) return existing;
+  if (!resolveBaseUrl()) return Promise.resolve(null);
   const url = resolveBaseUrl() + '/' + encodeURIComponent(lang) + '.json?v=' + encodeURIComponent(I18N_VERSION);
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   let timer = null;
